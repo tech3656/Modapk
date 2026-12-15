@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Join our Telegram community for apps, games, live TV, courses, movies and useful resources.">
+  <title>Telegram Hub | Join Our Community</title>
+  <style>
+    :root {
+      --bg:#dce7f4; --surface:rgba(255,255,255,.58); --text:#172033; --muted:#526176;
+      --primary:#2878e8; --primary-dark:#1762c8; --line:rgba(255,255,255,.62);
+      --shadow:0 12px 34px rgba(24,42,72,.12);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; background:
+        radial-gradient(circle at 15% 15%, rgba(119,177,255,.38), transparent 34%),
+        radial-gradient(circle at 85% 75%, rgba(186,157,255,.30), transparent 35%),
+        linear-gradient(135deg,#dce7f4,#eef2fa 55%,#dce8f4);
+      background-attachment:fixed; color:var(--text);
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.5; min-height:100vh;
+    }
+    .wrap { width:min(100% - 30px, 760px); margin:0 auto; }
+    .background-art { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+    .dancing-cat {
+      position:absolute; width:clamp(105px,18vw,175px); height:auto; left:2%; bottom:2%;
+      opacity:.48; filter:drop-shadow(0 12px 22px rgba(25,40,65,.18));
+    }
+    .sad-cat {
+      position:absolute; width:clamp(115px,19vw,190px); height:clamp(115px,19vw,190px);
+      object-fit:cover; right:2%; top:17%; border-radius:50%;
+      opacity:.20; filter:blur(.2px) saturate(.8);
+      box-shadow:0 10px 35px rgba(30,45,70,.16);
+    }
+    header { padding:18px 0 12px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; }
+    .brand-icon {
+      width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.65);color:var(--primary);
+      display:grid;place-items:center;font-size:21px;backdrop-filter:blur(14px);
+    }
+    .hero {
+      margin:12px 0 25px; padding:28px 22px; border-radius:24px;
+      color:#fff; background:rgba(24,75,139,.52);
+      border:1px solid rgba(255,255,255,.42);
+      box-shadow:0 16px 42px rgba(24,55,95,.17);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      overflow:hidden; position:relative;
+    }
+    .hero:after {
+      content:""; position:absolute; width:190px;height:190px;border-radius:50%;
+      background:rgba(255,255,255,.09);right:-65px;top:-65px;
+    }
+    .eyebrow { font-size:12px; font-weight:800; letter-spacing:1.5px; opacity:.85; }
+    h1 { font-size:clamp(27px,6vw,39px); line-height:1.12; margin:9px 0 10px; }
+    .hero p { margin:0; max-width:520px; color:#eaf4ff; font-size:15px; }
+    .hero-note { display:inline-flex; margin-top:18px; padding:8px 12px; border-radius:99px; background:rgba(255,255,255,.16); font-size:12px; font-weight:700; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:26px 2px 12px; }
+    h2 { font-size:19px; margin:0; }
+    .section-head p { margin:3px 0 0; color:var(--muted); font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card {
+      background:var(--surface); border:1px solid var(--line); border-radius:17px;
+      padding:16px; box-shadow:var(--shadow); min-width:0;
+      display:flex; flex-direction:column;
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    }
+    .top { display:flex; align-items:center; gap:11px; margin-bottom:10px; }
+    .emoji {
+      width:43px;height:43px;border-radius:14px;background:rgba(232,241,255,.78);
+      display:grid;place-items:center;font-size:22px; flex:none;
+    }
+    .card h3 { margin:0; font-size:15px; line-height:1.25; }
+    .card p { margin:0 0 15px; color:var(--muted); font-size:12.5px; min-height:36px; }
+    .btn {
+      margin-top:auto; display:flex; justify-content:center; align-items:center; gap:7px;
+      width:100%; padding:11px 12px; border-radius:11px; text-decoration:none;
+      background:var(--primary); color:white; font-size:13px; font-weight:750;
+      transition:background .15s,transform .15s;
+    }
+    .btn:hover { background:var(--primary-dark); transform:translateY(-1px); }
+    .btn.secondary { background:#eaf2ff; color:#1762c8; }
+    .btn.secondary:hover { background:#dceaff; }
+    .wide { grid-column:1/-1; }
+    .benefits {
+      margin-top:24px; padding:19px; background:rgba(255,255,255,.58); border:1px solid var(--line);
+      border-radius:18px; box-shadow:var(--shadow);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    }
+    .benefits h2 { margin-bottom:12px; }
+    .benefit-list { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+    .benefit { font-size:13px; color:#455166; }
+    .benefit b { color:#159568; margin-right:5px; }
+    .mission { margin-top:13px; padding:15px; background:#f0f6ff; border-radius:13px; color:#31547e; font-size:13px; }
+    .social {
+      margin-top:14px; background:rgba(255,255,255,.58); border:1px solid var(--line); border-radius:17px;
+      padding:17px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    }
+    .social p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:25px 0 32px; }
+    footer a { color:inherit; }
+    @media (max-width:430px) {
+      .grid { grid-template-columns:1fr; }
+      .card p { min-height:0; }
+      .benefit-list { grid-template-columns:1fr; }
+      .hero { padding:25px 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-art" aria-hidden="true">
+    <img class="dancing-cat" src="assets/dancing-cat.gif" alt="">
+    <img class="sad-cat" src="assets/sad-cat.jpg" alt="">
+  </div>
+  <header class="wrap">
+    <div class="brand"><div class="brand-icon">✈</div><span>TELEGRAM HUB</span></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">WELCOME TO OUR COMMUNITY</div>
+      <h1>Find your channel.<br>Join in one tap.</h1>
+      <p>Explore our Telegram communities for apps, games, live TV, learning resources and entertainment.</p>
+      <span class="hero-note">✨ Easy access · Direct Telegram links</span>
+    </section>
+
+    <div class="section-head">
+      <div><h2>Our Telegram Channels</h2><p>Choose a category to join.</p></div>
+    </div>
+
+    <section class="grid" aria-label="Telegram channels">
+      <article class="card">
+        <div class="top"><div class="emoji">📱</div><h3>Mod APK Club</h3></div>
+        <p>Apps and Android community updates.</p>
+        <a class="btn" href="https://t.me/Mod_Apk_Club" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">🔒</div><h3>Private VIP</h3></div>
+        <p>Private community access.</p>
+        <a class="btn" href="https://t.me/+jmV5eCWi4i5mZjc1" target="_blank" rel="noopener noreferrer">Get Access ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">🎮</div><h3>Games Mods Pro</h3></div>
+        <p>Gaming channel and updates.</p>
+        <a class="btn" href="https://t.me/GAMES_MODS_PRO" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">📺</div><h3>Live TV</h3></div>
+        <p>Visit the live TV Telegram channel.</p>
+        <a class="btn" href="https://t.me/wc_live2026" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">🎓</div><h3>Saved Course</h3></div>
+        <p>Course-sharing community.</p>
+        <a class="btn" href="https://t.me/savedcourse" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">📥</div><h3>Direct Links</h3></div>
+        <p>Find shared resource links.</p>
+        <a class="btn" href="https://t.me/downloadz_404" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">💾</div><h3>DumpExe</h3></div>
+        <p>Visit the DumpExe Telegram channel.</p>
+        <a class="btn" href="https://t.me/dumpexe" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">🍿</div><h3>HD Movies Club</h3></div>
+        <p>Movie community channel.</p>
+        <a class="btn" href="https://t.me/+j247ONYEeyZiYWM1" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+      <article class="card">
+        <div class="top"><div class="emoji">🎬</div><h3>Alt Movie Channel</h3></div>
+        <p>Visit the alternative movie channel.</p>
+        <a class="btn" href="https://t.me/movie_Hd_club" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+      </article>
+    </section>
+
+    <section class="benefits">
+      <h2>Our Community Values</h2>
+      <div class="benefit-list">
+        <div class="benefit"><b>✓</b> Simple, direct channel access</div>
+        <div class="benefit"><b>✓</b> No website account required</div>
+        <div class="benefit"><b>✓</b> Easy-to-use mobile layout</div>
+        <div class="benefit"><b>✓</b> One page for all communities</div>
+      </div>
+      <div class="mission"><strong>Our mission</strong><br>To make useful resources and community links easy to find in one place.</div>
+    </section>
+
+    <section class="social">
+      <div><strong>📸 Follow us on Instagram</strong><p>Requests and community updates.</p></div>
+      <a class="btn secondary" style="width:auto;white-space:nowrap" href="https://www.instagram.com/wanna.__.cry/" target="_blank" rel="noopener noreferrer">Follow ↗</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>Made for our community · Telegram Hub</div>
+    <div style="margin-top:5px">Only join channels you trust. Check files and links before opening or installing them.</div>
+  </footer>
+</body>
+</html>
