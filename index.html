@@ -8,18 +8,14 @@
   <title>Telegram Hub | Join Our Community</title>
   <style>
     :root {
-      --bg:#dce7f4; --surface:rgba(255,255,255,.58); --text:#172033; --muted:#526176;
-      --primary:#2878e8; --primary-dark:#1762c8; --line:rgba(255,255,255,.62);
-      --shadow:0 12px 34px rgba(24,42,72,.12);
+      --bg:#ffffff; --surface:#ffffff; --text:#172033; --muted:#687386;
+      --primary:#2878e8; --primary-dark:#1762c8; --line:#e8edf4;
+      --shadow:0 8px 26px rgba(24,42,72,.07);
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body {
-      margin:0; background:
-        radial-gradient(circle at 15% 15%, rgba(119,177,255,.38), transparent 34%),
-        radial-gradient(circle at 85% 75%, rgba(186,157,255,.30), transparent 35%),
-        linear-gradient(135deg,#dce7f4,#eef2fa 55%,#dce8f4);
-      background-attachment:fixed; color:var(--text);
+      margin:0; background:#fff; color:var(--text);
       font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
       line-height:1.5; min-height:100vh;
     }
@@ -42,13 +38,22 @@
       display:grid;place-items:center;font-size:21px;backdrop-filter:blur(14px);
     }
     .hero {
-      margin:12px 0 25px; padding:28px 22px; border-radius:24px;
-      color:#fff; background:rgba(24,75,139,.52);
-      border:1px solid rgba(255,255,255,.42);
-      box-shadow:0 16px 42px rgba(24,55,95,.17);
-      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-      overflow:hidden; position:relative;
+      margin:12px 0 25px; padding:24px; border-radius:24px;
+      color:#172033; background:linear-gradient(135deg,#f2f7ff,#ffffff 58%,#f6f1ff);
+      border:1px solid #e7edf7; box-shadow:0 14px 34px rgba(24,55,95,.09);
+      overflow:hidden; position:relative; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:12px;
     }
+    .hero-copy { position:relative; z-index:1; }
+    .hero .eyebrow { color:#3475c9; opacity:1; }
+    .hero h1 { color:#172033; }
+    .hero p { color:#59677b; }
+    .hero-note { color:#275b9b; background:#e8f2ff; }
+    .hero-cat-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; }
+    .hero-cat { display:block; width:min(100%,270px); aspect-ratio:1/1; object-fit:contain; border-radius:22px; mix-blend-mode:multiply; animation:catFloat 3.6s ease-in-out infinite; }
+    .cat-caption { margin-top:2px; color:#738096; font-size:11px; font-weight:650; text-align:center; }
+    @keyframes catFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-7px) rotate(1deg)} }
+    @keyframes cardIn { from{opacity:0;transform:translateY(9px)} to{opacity:1;transform:translateY(0)} }
+    .card:hover { transform:translateY(-3px); box-shadow:0 13px 30px rgba(24,42,72,.11); }
     .hero:after {
       content:""; position:absolute; width:190px;height:190px;border-radius:50%;
       background:rgba(255,255,255,.09);right:-65px;top:-65px;
@@ -62,10 +67,10 @@
     .section-head p { margin:3px 0 0; color:var(--muted); font-size:13px; }
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .card {
-      background:var(--surface); border:1px solid var(--line); border-radius:17px;
+      background:rgba(255,255,255,.98); border:1px solid var(--line); border-radius:17px;
       padding:16px; box-shadow:var(--shadow); min-width:0;
-      display:flex; flex-direction:column;
-      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      display:flex; flex-direction:column; animation:cardIn .55s both;
+      transition:transform .22s ease,box-shadow .22s ease;
     }
     .top { display:flex; align-items:center; gap:11px; margin-bottom:10px; }
     .emoji {
@@ -78,9 +83,14 @@
       margin-top:auto; display:flex; justify-content:center; align-items:center; gap:7px;
       width:100%; padding:11px 12px; border-radius:11px; text-decoration:none;
       background:var(--primary); color:white; font-size:13px; font-weight:750;
-      transition:background .15s,transform .15s;
+      transition:background .18s,transform .18s,box-shadow .18s;
+      box-shadow:0 5px 12px rgba(40,120,232,.16);
     }
-    .btn:hover { background:var(--primary-dark); transform:translateY(-1px); }
+    .btn:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 8px 18px rgba(40,120,232,.24); }
+    .btn-cat { width:25px; height:25px; object-fit:contain; border-radius:50%; flex:none; background:#fff; }
+    .card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}
+    .card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}.card:nth-child(7){animation-delay:.3s}
+    .card:nth-child(8){animation-delay:.35s}.card:nth-child(9){animation-delay:.4s}
     .btn.secondary { background:#eaf2ff; color:#1762c8; }
     .btn.secondary:hover { background:#dceaff; }
     .wide { grid-column:1/-1; }
@@ -102,6 +112,15 @@
     .social p { margin:3px 0 0; color:var(--muted); font-size:12px; }
     footer { text-align:center; color:var(--muted); font-size:12px; padding:25px 0 32px; }
     footer a { color:inherit; }
+    @media (max-width:560px) {
+      .hero { grid-template-columns:1fr; padding:23px 19px 17px; }
+      .hero-cat-wrap { flex-direction:row; gap:10px; justify-content:flex-end; }
+      .hero-cat { width:min(100%,190px); max-height:190px; }
+      .cat-caption { max-width:110px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
     @media (max-width:430px) {
       .grid { grid-template-columns:1fr; }
       .card p { min-height:0; }
@@ -111,20 +130,22 @@
   </style>
 </head>
 <body>
-  <div class="background-art" aria-hidden="true">
-    <img class="dancing-cat" src="assets/dancing-cat.gif" alt="">
-    <img class="sad-cat" src="assets/sad-cat.jpg" alt="">
-  </div>
   <header class="wrap">
     <div class="brand"><div class="brand-icon">✈</div><span>TELEGRAM HUB</span></div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">WELCOME TO OUR COMMUNITY</div>
-      <h1>Find your channel.<br>Join in one tap.</h1>
-      <p>Explore our Telegram communities for apps, games, live TV, learning resources and entertainment.</p>
-      <span class="hero-note">✨ Easy access · Direct Telegram links</span>
+      <div class="hero-copy">
+        <div class="eyebrow">WELCOME TO OUR COMMUNITY 🐾</div>
+        <h1>Find your channel.<br>Join in one tap.</h1>
+        <p>Explore our Telegram communities for apps, games, live TV, learning resources and entertainment.</p>
+        <span class="hero-note">✨ Easy access · Direct Telegram links</span>
+      </div>
+      <div class="hero-cat-wrap">
+        <img class="hero-cat" src="assets/sad-cat.jpg" alt="Our fluffy white community cat">
+        <span class="cat-caption">me waiting for you to join 🥺</span>
+      </div>
     </section>
 
     <div class="section-head">
@@ -135,47 +156,47 @@
       <article class="card">
         <div class="top"><div class="emoji">📱</div><h3>Mod APK Club</h3></div>
         <p>Apps and Android community updates.</p>
-        <a class="btn" href="https://t.me/Mod_Apk_Club" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/Mod_Apk_Club" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">🔒</div><h3>Private VIP</h3></div>
         <p>Private community access.</p>
-        <a class="btn" href="https://t.me/+jmV5eCWi4i5mZjc1" target="_blank" rel="noopener noreferrer">Get Access ↗</a>
+        <a class="btn" href="https://t.me/+jmV5eCWi4i5mZjc1" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Get Access ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">🎮</div><h3>Games Mods Pro</h3></div>
         <p>Gaming channel and updates.</p>
-        <a class="btn" href="https://t.me/GAMES_MODS_PRO" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/GAMES_MODS_PRO" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">📺</div><h3>Live TV</h3></div>
         <p>Visit the live TV Telegram channel.</p>
-        <a class="btn" href="https://t.me/wc_live2026" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/wc_live2026" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">🎓</div><h3>Saved Course</h3></div>
         <p>Course-sharing community.</p>
-        <a class="btn" href="https://t.me/savedcourse" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/savedcourse" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">📥</div><h3>Direct Links</h3></div>
         <p>Find shared resource links.</p>
-        <a class="btn" href="https://t.me/downloadz_404" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/downloadz_404" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">💾</div><h3>DumpExe</h3></div>
         <p>Visit the DumpExe Telegram channel.</p>
-        <a class="btn" href="https://t.me/dumpexe" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/dumpexe" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">🍿</div><h3>HD Movies Club</h3></div>
         <p>Movie community channel.</p>
-        <a class="btn" href="https://t.me/+j247ONYEeyZiYWM1" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/+j247ONYEeyZiYWM1" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
       <article class="card">
         <div class="top"><div class="emoji">🎬</div><h3>Alt Movie Channel</h3></div>
         <p>Visit the alternative movie channel.</p>
-        <a class="btn" href="https://t.me/movie_Hd_club" target="_blank" rel="noopener noreferrer">Join Channel ↗</a>
+        <a class="btn" href="https://t.me/movie_Hd_club" target="_blank" rel="noopener noreferrer"><img class="btn-cat" src="assets/dancing-cat.gif" alt="">Join Channel ↗</a>
       </article>
     </section>
 
