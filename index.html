@@ -87,7 +87,13 @@
       box-shadow:0 5px 12px rgba(40,120,232,.16);
     }
     .btn:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:0 8px 18px rgba(40,120,232,.24); }
-    .btn-cat { width:25px; height:25px; object-fit:contain; border-radius:50%; flex:none; background:#fff; }
+    .btn { position:relative; padding-right:58px; padding-left:58px; }
+    .btn-cat {
+      position:absolute; right:12px; top:50%; transform:translateY(-50%);
+      width:44px; height:44px; object-fit:contain; border-radius:50%;
+      flex:none; background:#fff; padding:2px;
+      box-shadow:0 2px 7px rgba(20,40,70,.16);
+    }
     .card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}
     .card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}.card:nth-child(7){animation-delay:.3s}
     .card:nth-child(8){animation-delay:.35s}.card:nth-child(9){animation-delay:.4s}
@@ -122,6 +128,8 @@
       *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     }
     @media (max-width:430px) {
+      .btn { min-height:62px; padding-right:66px; padding-left:66px; }
+      .btn-cat { width:50px; height:50px; right:8px; }
       .grid { grid-template-columns:1fr; }
       .card p { min-height:0; }
       .benefit-list { grid-template-columns:1fr; }
